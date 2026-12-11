@@ -14,6 +14,18 @@ Part of the [cold-orbit-sim](https://github.com/cold-orbit-sim) project.
 Layout and panel control design are complete. Nothing here has been cut,
 drilled or assembled yet — **every dimension is provisional.**
 
+## Screenshots
+
+`cad/console/cold-orbit-console.FCMacro` rendered on 2026-12-11. It ran headless in FreeCAD 26.3, with components on and zero panel separation, and three.js drew the result. Labels use the DejaVu Sans Bold fallback font, not Oswald.
+
+![Seated eye view](docs/screenshots/cad-console-seat.png)
+
+| Isometric | Top |
+|---|---|
+| ![Isometric](docs/screenshots/cad-console-iso.png) | ![Top](docs/screenshots/cad-console-top.png) |
+| **Side** | **Front** |
+| ![Side](docs/screenshots/cad-console-side.png) | ![Front](docs/screenshots/cad-console-front.png) |
+
 ## Repository layout
 
 ```
