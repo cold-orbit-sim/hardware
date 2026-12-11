@@ -105,17 +105,50 @@ COL_BTN_BLUE      = (0.1, 0.4, 1.0)    # cameras / ts_modes cap colour
 COL_BTN_WHITE     = (1.0, 1.0, 1.0)    # comms cap colour -- same button, no backlight colour confirmed yet
 
 # Guarded toggle switch "Gebildet" (every ARM position, all panels).
+# Form follows the GrabCAD "Toggle Switch With Guard" reference renders:
+# black body with spade terminals behind the panel; threaded bushing, washer
+# and hex nut clamping a black base plate to the panel face; a red U-channel
+# cover (top + two side walls, wedge profile rising toward the free end,
+# finger lip at the tip) hinged on a pin through ears at one end of the plate.
+# No dimensions were available from the reference - every number below is an
+# estimate from the renders' proportions, scaled off the 12mm bushing.
 TOG_BODY_W    = 13.0   # body width (mm) -- PLACEHOLDER, MEASURE
 TOG_BODY_D    = 19.0   # body depth front-to-back (mm) -- PLACEHOLDER, MEASURE
 TOG_BODY_H    = 30.0   # body height behind panel (mm) -- PLACEHOLDER, MEASURE
 TOG_CUTOUT    = D_TOGGLE   # panel hole diameter (mm) -- aliased to the
                            # existing D_TOGGLE cutout above (both 12.0mm);
                            # PLACEHOLDER, MEASURE
-TOG_BAT_L     = 20.0   # bat lever length (mm) -- PLACEHOLDER, MEASURE
-TOG_GUARD_H   = 50.0   # guard flap length, hinge to tip (mm) -- PLACEHOLDER, MEASURE
-TOG_GUARD_W   = 20.0   # guard width (mm) -- PLACEHOLDER, MEASURE
+TOG_TERM_N    = 3      # spade terminals, in a row along the body -- PLACEHOLDER, CHECK PART
+TOG_TERM_W    = 6.3    # spade width (6.3mm = common quick-connect tab)
+TOG_TERM_L    = 8.0    # spade length below body (mm) -- PLACEHOLDER, MEASURE
+TOG_BUSH_D    = 11.5   # threaded bushing OD (mm) -- PLACEHOLDER, MEASURE
+TOG_BUSH_H    = 7.0    # bushing height proud of panel face (mm) -- PLACEHOLDER, MEASURE
+TOG_NUT_AF    = 14.0   # hex nut across flats (mm) -- PLACEHOLDER, MEASURE
+TOG_NUT_T     = 2.5    # nut thickness (mm) -- PLACEHOLDER, MEASURE
+TOG_WASHER_D  = 16.0   # washer OD (mm) -- PLACEHOLDER, MEASURE
+TOG_WASHER_T  = 0.8    # washer thickness (mm) -- PLACEHOLDER, MEASURE
+TOG_BAT_L     = 16.0   # bat lever length, bushing top to tip (mm) -- PLACEHOLDER, MEASURE
+TOG_BAT_D0    = 3.5    # bat diameter at root (mm) -- PLACEHOLDER, MEASURE
+TOG_BAT_D1    = 5.0    # bat diameter at tip (mm), rounded end -- PLACEHOLDER, MEASURE
+TOG_BAT_THROW = 22.0   # bat angle off vertical either side (deg) -- PLACEHOLDER, MEASURE
+TOG_PLATE_W   = 20.0   # base plate width (mm) -- PLACEHOLDER, MEASURE
+TOG_PLATE_T   = 1.5    # base plate thickness (mm) -- PLACEHOLDER, MEASURE
+TOG_PLATE_FREE = 12.0  # plate overhang past bushing centre, free end (mm) -- PLACEHOLDER, MEASURE
+TOG_HINGE_OFF = 20.0   # bushing centre to hinge pin, along the plate (mm) -- PLACEHOLDER, MEASURE
+TOG_HINGE_Z   = 4.0    # hinge pin height above plate top (mm) -- PLACEHOLDER, MEASURE
+TOG_PIN_D     = 3.0    # hinge pin diameter (mm) -- PLACEHOLDER, MEASURE
+TOG_GUARD_W   = 24.0   # cover outer width (mm) -- PLACEHOLDER, MEASURE
+TOG_GUARD_WALL = 1.5   # cover wall thickness (mm) -- PLACEHOLDER, MEASURE
+TOG_GUARD_CLEAR = 1.5  # min gap between closed cover and bat (mm)
+TOG_GUARD_LIP = 6.0    # finger lip length past the free end (mm) -- PLACEHOLDER, MEASURE
+# Cover length and height are derived from the bat so the closed cover always
+# encloses it - see _toggle_guarded_shapes().
+TOG_GUARD_OPEN = 0.0   # cover angle (deg): 0 = closed/SAFE (as built), ~110 = flipped open
+TOG_ARMED     = False  # True: bat thrown to ON (use with TOG_GUARD_OPEN > 0)
 COL_TOG_BODY  = (0.15, 0.15, 0.15)   # black
 COL_TOG_BAT   = (0.7, 0.7, 0.7)      # grey
+COL_TOG_METAL = (0.80, 0.80, 0.82)   # bushing, nut, washer, pin, terminals
+COL_TOG_PLATE = (0.08, 0.08, 0.08)   # black base plate
 COL_TOG_GUARD = (0.85, 0.10, 0.10)   # red
 
 # ================================================================ STARTUP DIALOG
@@ -499,25 +532,119 @@ def _button_square_shapes(x, y, cap_colour):
     return [(body, COL_BTN_BODY), (cap, cap_colour or COL_BTN_BLUE)]
 
 
-def _toggle_guarded_shapes(x, y, _extra):
-    """Guarded toggle, shown in its safe/OFF state: black body behind the
-    panel, grey bat angled down toward OFF, red guard flap hinged near the
-    top and angled down over the toggle."""
-    body = Part.makeBox(TOG_BODY_W, TOG_BODY_D, TOG_BODY_H,
-                        App.Vector(x - TOG_BODY_W / 2.0, y - TOG_BODY_D / 2.0,
-                                   -TOG_BODY_H))
-    bat = Part.makeCylinder(2.0, TOG_BAT_L, App.Vector(x, y, PLY_T))
-    bat.rotate(App.Vector(x, y, PLY_T), App.Vector(1, 0, 0), 30.0)
+def _hex_prism(cx, cy, z0, across_flats, height):
+    """Hex nut blank: flats parallel to local X, axis along +z."""
+    r = across_flats / math.sqrt(3.0)          # circumradius
+    pts = [App.Vector(cx + r * math.cos(math.radians(60 * i)),
+                      cy + r * math.sin(math.radians(60 * i)), z0)
+           for i in range(6)]
+    return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(
+        App.Vector(0, 0, height))
 
-    # Guard: built hanging straight down from its hinge (flush against the
-    # panel), then tilted -50 degrees about that hinge so the free end lifts
-    # clearly forward, off the panel face - a shallower angle read as flush
-    # from most view angles instead of visibly standing off the surface.
-    guard = Part.makeBox(TOG_GUARD_W, TOG_GUARD_H, 4.0,
-                         App.Vector(x - TOG_GUARD_W / 2.0, y, PLY_T + 2.0))
-    guard_hinge = App.Vector(x, y + TOG_GUARD_H, PLY_T + 2.0)
-    guard.rotate(guard_hinge, App.Vector(1, 0, 0), -50.0)
-    return [(body, COL_TOG_BODY), (bat, COL_TOG_BAT), (guard, COL_TOG_GUARD)]
+
+def _yz_prism(profile, x0, width):
+    """Extrude a closed (y, z) profile across local X from x0 to x0 + width."""
+    pts = [App.Vector(x0, py, pz) for py, pz in profile]
+    return Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(
+        App.Vector(width, 0, 0))
+
+
+def _toggle_guarded_shapes(x, y, _extra):
+    """Guarded toggle ("missile switch"), as built in the SAFE state: cover
+    closed over the bat, bat thrown to OFF.
+
+    Local layout: the hinge sits TOG_HINGE_OFF above the bushing (+y) and the
+    cover runs down the panel from it (-y) to its free end, so it flips up
+    and away from the panel to arm. The bat leans toward the free end when
+    OFF - under the tallest part of the cover's wedge profile - and toward
+    the hinge when ON, which the closed cover physically prevents.
+    """
+    z0 = PLY_T                                   # panel front face
+    zp = z0 + TOG_PLATE_T                        # plate top
+    shapes = []
+
+    # -- behind the panel: body + spade terminals
+    shapes.append((Part.makeBox(TOG_BODY_W, TOG_BODY_D, TOG_BODY_H,
+                                App.Vector(x - TOG_BODY_W / 2.0,
+                                           y - TOG_BODY_D / 2.0, -TOG_BODY_H)),
+                   COL_TOG_BODY))
+    for ty in spread(TOG_TERM_N, TOG_BODY_D / TOG_TERM_N):
+        shapes.append((Part.makeBox(TOG_TERM_W, 0.8, TOG_TERM_L,
+                                    App.Vector(x - TOG_TERM_W / 2.0, y + ty - 0.4,
+                                               -TOG_BODY_H - TOG_TERM_L)),
+                       COL_TOG_METAL))
+
+    # -- through/above the panel: bushing, base plate, washer, nut
+    shapes.append((Part.makeCylinder(TOG_BUSH_D / 2.0, PLY_T + TOG_BUSH_H,
+                                     App.Vector(x, y, 0)), COL_TOG_METAL))
+    y_pin = y + TOG_HINGE_OFF
+    z_pin = zp + TOG_HINGE_Z
+    pin_r = TOG_PIN_D / 2.0
+    plate_top_end = y_pin + pin_r + 2.5
+    plate_free_end = y - TOG_PLATE_FREE
+    plate = Part.makeBox(TOG_PLATE_W, plate_top_end - plate_free_end, TOG_PLATE_T,
+                         App.Vector(x - TOG_PLATE_W / 2.0, plate_free_end, z0))
+    ear_t = 1.5                                   # hinge ears, folded up from the plate
+    for side in (-1, 1):
+        ex = x + side * (TOG_PLATE_W / 2.0 - ear_t / 2.0) - ear_t / 2.0
+        plate = plate.fuse(Part.makeBox(ear_t, 2 * pin_r + 5.0, z_pin + pin_r + 2.5 - zp,
+                                        App.Vector(ex, y_pin - pin_r - 2.5, zp)))
+    shapes.append((plate, COL_TOG_PLATE))
+    shapes.append((Part.makeCylinder(TOG_WASHER_D / 2.0, TOG_WASHER_T,
+                                     App.Vector(x, y, zp)), COL_TOG_METAL))
+    shapes.append((_hex_prism(x, y, zp + TOG_WASHER_T, TOG_NUT_AF, TOG_NUT_T),
+                   COL_TOG_METAL))
+
+    # -- bat: tapered lever with a ball end, pivoting at the bushing top
+    root = App.Vector(x, y, z0 + TOG_BUSH_H)
+    r0, r1 = TOG_BAT_D0 / 2.0, TOG_BAT_D1 / 2.0
+    bat = Part.makeCone(r0, r1, TOG_BAT_L - r1, root).fuse(
+        Part.makeSphere(r1, App.Vector(x, y, root.z + TOG_BAT_L - r1)))
+    throw = -TOG_BAT_THROW if TOG_ARMED else TOG_BAT_THROW   # + leans toward -y
+    bat.rotate(root, App.Vector(1, 0, 0), throw)
+    shapes.append((bat, COL_TOG_BAT))
+
+    # -- cover: sized off the bat's OFF position so the closed cover always
+    # encloses it, whatever the placeholder numbers above end up being.
+    t = TOG_GUARD_WALL
+    a = math.radians(TOG_BAT_THROW)
+    tip_y = y - (TOG_BAT_L - r1) * math.sin(a)
+    tip_z = root.z + (TOG_BAT_L - r1) * math.cos(a) + r1
+    z_top = tip_z + TOG_GUARD_CLEAR + t                     # outer top, free end
+    z_hinge_top = z_pin + pin_r + 2.0 + t                   # outer top, hinge end
+    y_back = y_pin + pin_r + 2.0 + t                        # closed hinge end wall
+    y_free = min(tip_y - r1 - TOG_GUARD_CLEAR - t,          # clear the bat tip ...
+                 y - TOG_NUT_AF / math.sqrt(3.0) - t)       # ... and the nut
+    y_peak = tip_y                                          # wedge rises to here
+    zb = zp + 0.2                                           # cover rim, just off the plate
+    outer = [(y_back, zb), (y_back, z_hinge_top), (y_peak, z_top),
+             (y_free, z_top), (y_free, zb)]
+    inner = [(y_back - t, zb - 1.0), (y_back - t, z_hinge_top - t),
+             (y_peak, z_top - t), (y_free + t, z_top - t), (y_free + t, zb - 1.0)]
+    w = TOG_GUARD_W
+    cover = _yz_prism(outer, x - w / 2.0, w).cut(
+        _yz_prism(inner, x - w / 2.0 + t, w - 2 * t))
+    # Finger lip: continues the top past the free end, kicked up 25 degrees.
+    lip = Part.makeBox(w, TOG_GUARD_LIP, t,
+                       App.Vector(x - w / 2.0, y_free - TOG_GUARD_LIP, z_top - t))
+    lip.rotate(App.Vector(x, y_free, z_top), App.Vector(1, 0, 0), -25.0)
+    cover = cover.fuse(lip)
+    # Hinge bosses on the outside of each side wall.
+    for side in (-1, 1):
+        bx = x + side * w / 2.0 + (0.0 if side > 0 else -1.0)
+        cover = cover.fuse(Part.makeCylinder(pin_r + 2.0, 1.0,
+                                             App.Vector(bx, y_pin, z_pin),
+                                             App.Vector(1, 0, 0)))
+    pin = Part.makeCylinder(pin_r, w + 3.0,
+                            App.Vector(x - w / 2.0 - 1.5, y_pin, z_pin),
+                            App.Vector(1, 0, 0))
+    if TOG_GUARD_OPEN:
+        # Negative about +X lifts the free end (-y side) off the panel (+z).
+        cover.rotate(App.Vector(x, y_pin, z_pin), App.Vector(1, 0, 0),
+                     -TOG_GUARD_OPEN)
+    shapes.append((cover, COL_TOG_GUARD))
+    shapes.append((pin, COL_TOG_METAL))
+    return shapes
 
 
 _COMPONENT_BUILDERS = {
