@@ -68,6 +68,46 @@ D_TOGGLE   = 12.0   # toggle switch bushing
 D_BUTTON   = 16.0   # momentary push button
 D_BTN_SM   = 14.0   # small button (hardpoint soft keys)
 D_BTN_LG   = 22.0   # large / illuminated button
+LCD2004_W, LCD2004_H = 77.0, 27.0   # 20x4 I2C LCD (98x60 PCB, 10 mm thick) viewing-window cutout
+LCD_PCB_W, LCD_PCB_H, LCD_PCB_T = 98.0, 60.0, 1.6   # PCB (from datasheet image)
+LCD_TOTAL_D = 10.0                                  # PCB back to bezel front
+LCD_BEZEL_W, LCD_BEZEL_H = 90.0, 42.0               # black frame -- PLACEHOLDER, MEASURE
+LCD_WIN_W, LCD_WIN_H = 76.0, 25.2                   # blue glass viewing area
+LCD_GLASS_PROUD = 1.0                              # glass stands this far proud of the panel front
+COL_LCD_PCB    = (0.0, 0.45, 0.25)
+COL_LCD_BEZEL  = (0.05, 0.05, 0.05)
+COL_LCD_GLASS  = (0.1, 0.25, 0.95)
+# Screen faces (bezel + glass seen from the operator) filling each display cutout.
+COL_SCREEN       = (0.12, 0.12, 0.12)   # dark grey, all screen faces
+SCREEN_FACE_T    = 1.0                  # face plate thickness, flush with panel front -- my choice
+# 16x2 character LCD (hardpoint module ID). LCD1602_ prefix: the unprefixed
+# LCD_PCB_* names above are already the 20x4 module's.
+LCD1602_PCB_W, LCD1602_PCB_H, LCD1602_PCB_T = 80.0, 36.0, 1.6   # datasheet, confirmed
+LCD1602_VA_W, LCD1602_VA_H = 64.4, 14.5                         # viewable area, datasheet, confirmed
+LCD1602_VA_OFFSET_X = 7.8                                       # VA left edge from PCB left, confirmed
+LCD1602_DEPTH     = 20.0   # total depth incl. I2C backpack -- PLACEHOLDER, MEASURE (backpack not modelled)
+LCD1602_CUTOUT_W, LCD1602_CUTOUT_H = 80.0, 36.0                 # = PCB footprint, confirmed
+LCD1602_BEZEL_T   = 2.0    # black bezel plate thickness
+LCD1602_DISP_PROUD = 0.5   # display window stands proud of bezel
+COL_LCD1602_PCB   = (0.08, 0.30, 0.08)
+COL_LCD1602_DISP  = (0.72, 0.88, 0.08)
+COL_LCD1602_BEZEL = (0.05, 0.05, 0.05)
+# Panel-mount pot with aluminium knob (Taiss kit): 7 mm bushing hole, knob 14 dia x 17 high.
+D_POT_HOLE   = 7.5
+POT_BODY_D, POT_BODY_H = 17.0, 14.0     # body behind panel -- PLACEHOLDER, MEASURE
+POT_BUSH_D,  POT_BUSH_H = 7.0, 8.0      # threaded bushing, nut side proud of front
+POT_KNOB_D,  POT_KNOB_H = 14.0, 17.0
+POT_KNOB_GAP = 3.0                      # knob skirt clearance above the panel
+COL_POT_BODY  = (0.45, 0.30, 0.15)
+COL_POT_BUSH  = (0.75, 0.75, 0.75)
+COL_KNOB_BLACK  = (0.08, 0.08, 0.08)
+COL_KNOB_GOLD   = (0.85, 0.55, 0.05)
+COL_KNOB_SILVER = (0.8, 0.8, 0.82)
+LED_BODY_D, LED_BODY_H = 4.8, 9.0       # 5 mm LED body behind panel (through the hole)
+LED_PROUD = 1.5                         # dome stands this far proud of the front
+COL_LED_WHITE = (1.0, 1.0, 1.0)
+COL_LED_RED   = (1.0, 0.1, 0.1)
+COL_LED_GREEN = (0.1, 0.9, 0.2)
 BTN_SQ     = 34.0   # square illuminated button (comms warn/caution + nav)
 D_ESTOP    = 30.0   # emergency stop, SCRAM
 D_LED      = 5.0
@@ -102,6 +142,8 @@ BTN_SQUARE_CUTOUT = 23.5      # panel hole diameter (mm) for the round body
 BTN_SQUARE_DEPTH  = 30.0      # body depth behind panel (mm) -- PLACEHOLDER, MEASURE
 COL_BTN_BODY      = (0.2, 0.2, 0.2)
 COL_BTN_BLUE      = (0.1, 0.4, 1.0)    # cameras / ts_modes cap colour
+COL_BTN_RED       = (0.9, 0.05, 0.05)  # master warn cap
+COL_BTN_YELLOW    = (1.0, 0.8, 0.0)    # master caution cap
 COL_BTN_WHITE     = (1.0, 1.0, 1.0)    # comms cap colour -- same button, no backlight colour confirmed yet
 
 # Guarded toggle switch "Gebildet" (every ARM position, all panels).
@@ -150,6 +192,34 @@ COL_TOG_BAT   = (0.7, 0.7, 0.7)      # grey
 COL_TOG_METAL = (0.80, 0.80, 0.82)   # bushing, nut, washer, pin, terminals
 COL_TOG_PLATE = (0.08, 0.08, 0.08)   # black base plate
 COL_TOG_GUARD = (0.85, 0.10, 0.10)   # red
+
+# Banana jack sockets (Power Redirect patch panel, right unit of Engineering).
+# Part: KRE 4mm safety banana socket, 32A, panel mount (AliExpress item
+# 1005009384291869) - insulated coloured shroud with a nickel collar, threaded
+# body, 6.3mm spade tab at the rear. The listing gives no dimensions, so every
+# size below is a PLACEHOLDER typical of this style of socket -- MEASURE.
+BANANA_PITCH    = 44.0   # centre-to-centre spacing between sockets (mm)
+BANANA_D        = 12.0   # panel cutout diameter (mm) -- PLACEHOLDER, MEASURE
+                         # (was the 4mm plug size - that is the socket opening, below)
+BANANA_PLUG_D   = 4.0    # socket opening for the 4mm plug (mm)
+BANANA_BODY_D   = 12.0   # threaded body outer diameter (mm) -- PLACEHOLDER, MEASURE
+BANANA_BODY_H   = 18.0   # body length behind panel (mm) -- PLACEHOLDER, MEASURE
+BANANA_COLLAR_D = 16.0   # nickel collar outer diameter (mm) -- PLACEHOLDER, MEASURE
+BANANA_COLLAR_H = 5.0    # collar height proud of the panel face (mm) -- PLACEHOLDER, MEASURE
+BANANA_SHROUD_D = 14.0   # coloured shroud diameter, inside the collar (mm) -- PLACEHOLDER, MEASURE
+BANANA_SHROUD_H = 8.0    # shroud height proud of the panel face (mm) -- PLACEHOLDER, MEASURE
+BANANA_TAB_W    = 6.3    # rear spade tab width (mm) -- standard 6.3mm faston
+BANANA_TAB_T    = 0.8    # tab thickness (mm)
+BANANA_TAB_L    = 8.0    # tab length beyond the body (mm) -- PLACEHOLDER, MEASURE
+BANANA_TAB_HOLE = 3.2    # tab hole diameter (mm) -- PLACEHOLDER, MEASURE
+ROW_MARGIN_V    = 30.0   # vertical margin from the bottom panel edge to the TO row centre (mm)
+ROW_PITCH_V     = 100.0  # vertical spacing of the three rows: system labels, FROM
+                         # sockets, TO sockets (mm). The labels take the thin top of
+                         # the wedge; both socket rows sit below, where it is deep
+                         # enough for the jack bodies.
+COL_BANANA_RED  = (0.85, 0.10, 0.10)   # FROM row
+COL_BANANA_BLK  = (0.15, 0.15, 0.15)   # TO row
+COL_BANANA_NICKEL = (0.75, 0.75, 0.78) # collar + tab
 
 # ================================================================ STARTUP DIALOG
 # One prompt, up front, for both run-time choices this macro asks about:
@@ -320,6 +390,9 @@ LABELS = {
     "eng_output":           "OUTPUT",
     "eng_scram":            "SCRAM",
     "eng_total":            "TOTAL POWER",
+    "eng_redirect":         "REDIRECT POWER",   # patch panel main label
+    "eng_from":             "FROM",             # patch panel legends, right column
+    "eng_to":               "TO",
     "eng_systems":          ("WEAPONS", "ENGINES", "FTL",
                              "UTIL 1", "UTIL 2", "UTIL 3", "UTIL 4"),
 
@@ -351,8 +424,8 @@ SZ = {
     "hardpoint":        (260.0,   0.0),   # height derived below
     # Propulsion/FTL aren't flat Face panels any more - see TriPanel in the
     # WALLS section, sized directly from real touch-point geometry there.
-    "engineering":      (0.0,   300.0),   # width derived below (screen-width centre)
-    "engineering_ext":  (0.0,   300.0),   # width derived below (blank side extensions)
+    "engineering":      (0.0,   300.0),   # left unit: controls; width derived below
+    "engineering_patch": (0.0,  300.0),   # right unit: Power Redirect; width derived below
 }
 
 # Cameras and comms match the screen width only - no dead overhang beside
@@ -361,9 +434,13 @@ SZ = {
 _MAIN_GROUP_W = SZ["turrets"][0] + SZ["screen"][0] + SZ["missiles"][0]
 SZ["cameras"] = (SZ["screen"][0], SZ["cameras"][1])
 SZ["comms"]   = (SZ["screen"][0], SZ["comms"][1])
-SZ["engineering"] = (SZ["screen"][0], SZ["engineering"][1])
-_eng_ext_w = (_MAIN_GROUP_W - SZ["screen"][0]) / 2.0
-SZ["engineering_ext"] = (_eng_ext_w, SZ["engineering"][1])
+# Engineering is two units split at X=0, each one face spanning from X=0 out to
+# the edge fill: the left unit carries the controls, the right unit is the
+# Power Redirect patch panel. Each is _ENG_UNIT_W wide (centre module's half
+# plus the side extension that used to be a separate blank panel).
+_ENG_UNIT_W = _MAIN_GROUP_W / 2.0
+SZ["engineering"]       = (_ENG_UNIT_W, SZ["engineering"][1])
+SZ["engineering_patch"] = (_ENG_UNIT_W, SZ["engineering_patch"][1])
 
 # Turrets and missiles grow to fill the full vertical span beside cameras,
 # screen, and comms - top edge flush with cameras' top, bottom edge flush
@@ -453,9 +530,33 @@ class Face(object):
         `cap_colour` overrides COL_BTN_BLUE - e.g. comms' white caps."""
         self.components.append(("button_square", x, y, cap_colour))
 
+    def lcd2004(self, x, y):
+        """Register a 20x4 I2C LCD module centred on (x, y), mounted behind."""
+        self.components.append(("lcd2004", x, y, None))
+
+    def screen_face(self, x, y, w, h):
+        """Register a dark grey screen face filling a w x h cutout at (x, y)."""
+        self.components.append(("screen_face", x, y, (w, h)))
+
+    def lcd1602(self, x, y):
+        """Register a 16x2 LCD module centred on (x, y), mounted behind."""
+        self.components.append(("lcd1602", x, y, None))
+
+    def knob_pot(self, x, y, knob_colour):
+        """Register a panel-mount pot + aluminium knob centred on (x, y)."""
+        self.components.append(("knob_pot", x, y, knob_colour))
+
+    def led(self, x, y, colour):
+        """Register a 5 mm LED centred on (x, y)."""
+        self.components.append(("led", x, y, colour))
+
     def toggle_guarded(self, x, y):
         """Register a guarded toggle-switch component centred on (x, y)."""
         self.components.append(("toggle_guarded", x, y, None))
+
+    def banana_jack(self, x, y, colour):
+        """Register a banana jack body (behind the panel) centred on (x, y)."""
+        self.components.append(("banana_jack", x, y, colour))
 
     # -- lettering ------------------------------------------------------
     def text(self, x, y, string, cap_h=None, halign="center", valign="bottom"):
@@ -647,8 +748,105 @@ def _toggle_guarded_shapes(x, y, _extra):
     return shapes
 
 
+def _lcd2004_shapes(x, y, _extra):
+    """20x4 I2C LCD: black bezel pressed against the panel's back face (blue
+    glass visible through the slot), green PCB behind it."""
+    bezel_d = LCD_TOTAL_D - LCD_PCB_T
+    bezel = Part.makeBox(LCD_BEZEL_W, LCD_BEZEL_H, bezel_d,
+                         App.Vector(x - LCD_BEZEL_W / 2.0,
+                                    y - LCD_BEZEL_H / 2.0, -bezel_d))
+    # Glass fills the bezel window and stands LCD_GLASS_PROUD proud of the
+    # panel front, so it reads through the slot instead of being hidden.
+    glass = Part.makeBox(LCD_WIN_W, LCD_WIN_H, bezel_d + PLY_T + LCD_GLASS_PROUD,
+                         App.Vector(x - LCD_WIN_W / 2.0,
+                                    y - LCD_WIN_H / 2.0, -bezel_d))
+    bezel = bezel.cut(glass)
+    pcb = Part.makeBox(LCD_PCB_W, LCD_PCB_H, LCD_PCB_T,
+                       App.Vector(x - LCD_PCB_W / 2.0, y - LCD_PCB_H / 2.0,
+                                  -LCD_TOTAL_D))
+    return [(bezel, COL_LCD_BEZEL), (glass, COL_LCD_GLASS), (pcb, COL_LCD_PCB)]
+
+
+def _screen_face_shapes(x, y, wh):
+    w, h = wh
+    face = Part.makeBox(w, h, SCREEN_FACE_T,
+                        App.Vector(x - w / 2.0, y - h / 2.0, PLY_T - SCREEN_FACE_T))
+    return [(face, COL_SCREEN)]
+
+
+def _lcd1602_shapes(x, y, _extra):
+    """16x2 LCD: black bezel flush with the panel front, green PCB behind it,
+    yellow-green display window 0.5 mm proud of the bezel."""
+    x0 = x - LCD1602_PCB_W / 2.0
+    y0 = y - LCD1602_PCB_H / 2.0
+    bz0 = PLY_T - LCD1602_BEZEL_T
+    bezel = Part.makeBox(LCD1602_PCB_W, LCD1602_PCB_H, LCD1602_BEZEL_T,
+                         App.Vector(x0, y0, bz0))
+    pcb = Part.makeBox(LCD1602_PCB_W, LCD1602_PCB_H, LCD1602_PCB_T,
+                       App.Vector(x0, y0, bz0 - LCD1602_PCB_T))
+    disp = Part.makeBox(LCD1602_VA_W, LCD1602_VA_H, LCD1602_DISP_PROUD,
+                        App.Vector(x0 + LCD1602_VA_OFFSET_X,
+                                   y - LCD1602_VA_H / 2.0, PLY_T))
+    return [(bezel, COL_LCD1602_BEZEL), (pcb, COL_LCD1602_PCB),
+            (disp, COL_LCD1602_DISP)]
+
+
+def _knob_pot_shapes(x, y, knob_colour):
+    """Pot body behind the panel, bushing through the hole, knob on top."""
+    body = Part.makeCylinder(POT_BODY_D / 2.0, POT_BODY_H,
+                             App.Vector(x, y, -POT_BODY_H))
+    bush = Part.makeCylinder(POT_BUSH_D / 2.0, POT_BUSH_H + PLY_T,
+                             App.Vector(x, y, 0.0))
+    knob = Part.makeCylinder(POT_KNOB_D / 2.0, POT_KNOB_H,
+                             App.Vector(x, y, PLY_T + POT_KNOB_GAP))
+    return [(body, COL_POT_BODY), (bush, COL_POT_BUSH), (knob, knob_colour)]
+
+
+def _led_shapes(x, y, colour):
+    """5 mm LED: cylindrical body through the panel hole with a domed lens
+    standing LED_PROUD proud of the front face."""
+    r = LED_BODY_D / 2.0
+    body = Part.makeCylinder(r, LED_BODY_H + PLY_T + LED_PROUD - r,
+                             App.Vector(x, y, -LED_BODY_H))
+    dome = Part.makeSphere(r, App.Vector(x, y, PLY_T + LED_PROUD - r))
+    return [(body.fuse(dome), colour)]
+
+
+def _banana_jack_shapes(x, y, colour):
+    """KRE-style panel-mount safety banana socket, centred on (x, y): coloured
+    shroud + nickel collar proud of the front face, coloured threaded body
+    behind the panel, nickel spade tab at the rear. `colour` is the per-
+    instance extra - red FROM / black TO."""
+    shroud = Part.makeCylinder(BANANA_SHROUD_D / 2.0, BANANA_SHROUD_H,
+                               App.Vector(x, y, PLY_T))
+    shroud = shroud.cut(Part.makeCylinder(
+        BANANA_PLUG_D / 2.0, BANANA_SHROUD_H - 1.0,
+        App.Vector(x, y, PLY_T + 1.0)))
+    collar = Part.makeCylinder(BANANA_COLLAR_D / 2.0, BANANA_COLLAR_H,
+                               App.Vector(x, y, PLY_T))
+    collar = collar.cut(Part.makeCylinder(
+        BANANA_SHROUD_D / 2.0, BANANA_COLLAR_H, App.Vector(x, y, PLY_T)))
+    body = Part.makeCylinder(BANANA_BODY_D / 2.0, BANANA_BODY_H,
+                             App.Vector(x, y, -BANANA_BODY_H))
+    tab = Part.makeBox(BANANA_TAB_T, BANANA_TAB_W, BANANA_TAB_L,
+                       App.Vector(x - BANANA_TAB_T / 2.0, y - BANANA_TAB_W / 2.0,
+                                  -BANANA_BODY_H - BANANA_TAB_L))
+    tab = tab.cut(Part.makeCylinder(
+        BANANA_TAB_HOLE / 2.0, BANANA_TAB_T * 4.0,
+        App.Vector(x - BANANA_TAB_T * 2.0, y,
+                   -BANANA_BODY_H - BANANA_TAB_L / 2.0), App.Vector(1, 0, 0)))
+    return [(shroud, colour), (collar, COL_BANANA_NICKEL),
+            (body, colour), (tab, COL_BANANA_NICKEL)]
+
+
 _COMPONENT_BUILDERS = {
+    "banana_jack":    _banana_jack_shapes,
     "button_square":  _button_square_shapes,
+    "knob_pot":       _knob_pot_shapes,
+    "led":            _led_shapes,
+    "lcd2004":        _lcd2004_shapes,
+    "lcd1602":        _lcd1602_shapes,
+    "screen_face":    _screen_face_shapes,
     "toggle_guarded": _toggle_guarded_shapes,
 }
 
@@ -669,6 +867,7 @@ def spread(n, pitch):
 def f_screen():
     f = Face("screen")
     f.slot(0, 0, SCREEN_W, SCREEN_H)
+    f.screen_face(0, 0, SCREEN_W, SCREEN_H)
     f.title(LABELS["screen_title"])
     f.mounts(22)
     return f
@@ -703,8 +902,9 @@ def f_comms():
     L = LABELS
     sq = BTN_SQ / 2.0
 
-    f.hole(-294, 28, D_KNOB)            # master volume, top-left of cluster
-    f.text_above(-294, 28, D_KNOB / 2.0, L["comms_volume"])
+    f.hole(-294, 28, D_POT_HOLE)        # master volume, top-left of cluster
+    f.knob_pot(-294, 28, COL_KNOB_BLACK)
+    f.text_above(-294, 28, POT_KNOB_D / 2.0, L["comms_volume"])
 
     # Nav cluster: Select outboard, Up/Down stacked to the right of it.
     f.hole(-214, 0, BTN_SQUARE_CUTOUT)  # select
@@ -717,18 +917,20 @@ def f_comms():
     f.button_square(-164, -22, COL_BTN_WHITE)
     f.text_below(-164, -22, sq, L["comms_down"])
 
-    f.slot(-14, 0, 190, 42)             # comms LCD
-    f.text_above(-14, 0, 21.0, L["comms_lcd"])
-    f.hole(-14, -30, D_LED)             # new message, below LCD
-    f.text_below(-14, -30, D_LED / 2.0, L["comms_msg"])
+    f.slot(-14, 0, LCD2004_W, LCD2004_H)  # comms LCD (20x4 I2C module)
+    f.lcd2004(-14, 0)
+    f.text_above(-14, 0, LCD2004_H / 2.0, L["comms_lcd"])
+    f.hole(67, 0, D_LED)                # new message, between LCD and clock
+    f.led(67, 0, COL_LED_GREEN)
+    f.text_below(67, 0, D_LED / 2.0, L["comms_msg"])
     f.slot(145, 0, 90, 32)              # 7-seg clock
     f.text_above(145, 0, 16.0, L["comms_clock"])
 
     f.hole(285, 22, BTN_SQUARE_CUTOUT)  # master warn
-    f.button_square(285, 22, COL_BTN_WHITE)
+    f.button_square(285, 22, COL_BTN_RED)
     f.text_above(285, 22, sq, L["comms_warn"])
     f.hole(285, -22, BTN_SQUARE_CUTOUT) # master caution
-    f.button_square(285, -22, COL_BTN_WHITE)
+    f.button_square(285, -22, COL_BTN_YELLOW)
     f.text_below(285, -22, sq, L["comms_caution"])
 
     f.title(L["comms_title"], TEXT_H_HDR, top=False)
@@ -762,6 +964,7 @@ def f_turrets():
                      L["turrets_target_next"], TEXT_H_TINY)
 
         f.hole(cx, rows["lock"], D_LED)
+        f.led(cx, rows["lock"], COL_LED_RED)
         # Below, so it clears the target-select legend directly above it.
         f.text_below(cx, rows["lock"], D_LED / 2.0, L["turrets_lock"])
 
@@ -801,8 +1004,9 @@ def f_missiles():
                      L["missiles_ammo_next"], TEXT_H_TINY)
         # 4-position type indicator: dot per type, numeral under each dot.
         for dx, name in zip((-12, -4, 4, 12), L["missiles_types"]):
-            f.hole(cx + dx, rows["ammo"], D_LED_SM)
-            f.text_below(cx + dx, rows["ammo"], D_LED_SM / 2.0, name,
+            f.hole(cx + dx, rows["ammo"], D_LED)
+            f.led(cx + dx, rows["ammo"], COL_LED_WHITE)
+            f.text_below(cx + dx, rows["ammo"], D_LED / 2.0, name,
                          TEXT_H_TINY)
 
         f.hole(cx, rows["load"], D_BUTTON)
@@ -817,6 +1021,7 @@ def f_missiles():
                      L["missiles_target_next"], TEXT_H_TINY)
 
         f.hole(cx, rows["lock"], D_LED)
+        f.led(cx, rows["lock"], COL_LED_RED)
         f.text_below(cx, rows["lock"], D_LED / 2.0, L["missiles_lock"])
 
         f.hole(cx, rows["fire"], D_BUTTON)
@@ -846,6 +1051,7 @@ def f_ts_modes():
 def f_touchscreen():
     f = Face("touchscreen")
     f.slot(0, 0, TS_W, TS_H)
+    f.screen_face(0, 0, TS_W, TS_H)
     f.title(LABELS["touchscreen_title"])
     f.mounts()
     return f
@@ -860,66 +1066,100 @@ def f_hotas():
 
 
 def f_hardpoint():
-    """7.9 - Arm, 16x1 LCD, screen, 8 soft keys, 2 encoders."""
+    """7.9 - Arm, 16x2 LCD, screen, 8 soft keys, 2 encoders (with knobs)."""
     f = Face("hardpoint")
     L = LABELS
     f.title(L["hardpoint_title"], TEXT_H_HDR, inset=3.0)
     f.hole(-100, 130, D_TOGGLE)         # guarded arm
     f.toggle_guarded(-100, 130)
     f.text_above(-100, 130, D_TOGGLE / 2.0, L["hardpoint_arm"])
-    f.slot(35, 130, 92, 20)             # 16x1 module-ID LCD
-    f.text_above(35, 130, 10.0, L["hardpoint_lcd"])
+    f.slot(35, 130, LCD1602_CUTOUT_W, LCD1602_CUTOUT_H)   # 16x2 module-ID LCD (was 92x20 for a 16x1)
+    f.lcd1602(35, 130)
+    f.text_above(35, 130, LCD1602_CUTOUT_H / 2.0, L["hardpoint_lcd"])
     f.slot(0, 10, HP_SCREEN, HP_SCREEN)
+    f.screen_face(0, 10, HP_SCREEN, HP_SCREEN)
     # Soft keys: label text comes from the screen beside each key (7.9), so
     # LABELS["hardpoint_softkeys"] is blank by default and etches nothing.
     keys = iter(L["hardpoint_softkeys"])
     for y in (70, 25, -20, -65):
-        f.square(-105, y, D_BTN_SM)
-        f.text_left(-105, y, D_BTN_SM / 2.0, next(keys, ""), TEXT_H_TINY)
-        f.square(105, y, D_BTN_SM)
-        f.text_right(105, y, D_BTN_SM / 2.0, next(keys, ""), TEXT_H_TINY)
-    # Encoders - no ENC label, just the shaft holes, set a bit higher than
-    # the old position so they clear the bottom soft-key row more generously.
-    f.hole(-50, -100, D_ENCODER)
-    f.hole(50, -100, D_ENCODER)
-    f.mounts()
-    return f
-
-
-def f_engineering_ext():
-    """Blank side extension of the engineering panel - no controls yet."""
-    f = Face("engineering_ext")
+        f.hole(-100, y, BTN_SQUARE_CUTOUT)
+        f.button_square(-100, y, COL_BTN_WHITE)
+        f.text_left(-100, y, BTN_SQ / 2.0, next(keys, ""), TEXT_H_TINY)
+        f.hole(100, y, BTN_SQUARE_CUTOUT)
+        f.button_square(100, y, COL_BTN_WHITE)
+        f.text_right(100, y, BTN_SQ / 2.0, next(keys, ""), TEXT_H_TINY)
+    # Encoders - no ENC label, set a bit higher than the old position so they
+    # clear the bottom soft-key row more generously. Each carries a rotary
+    # knob component in its shaft hole.
+    for x in (-50, 50):
+        f.hole(x, -100, D_ENCODER)
+        f.knob_pot(x, -100, COL_KNOB_BLACK)
     f.mounts()
     return f
 
 
 def f_engineering():
     """7.8 - reactor group left, then 7 system columns.
-    Repair buttons on top row, allocation encoders below."""
+    Repair buttons on top row, allocation encoders below.
+
+    Left unit of the split engineering panel: X from -_ENG_UNIT_W to 0. The 7
+    system columns are at 70 mm pitch (was 85 across the old 687 mm face) to
+    fit; reactor group offsets from the left edge are unchanged."""
     f = Face("engineering")
     L = LABELS
-    # Title goes top-left; centre-top is taken by the total-power gauge.
+    x0 = -f.w / 2.0                     # panel's left edge, local
+    # Title goes top-left; the total-power gauge sits to its right.
     # x is set explicitly to clear the top-left mounting hole.
-    f.title(L["eng_title"], halign="left", x=-300.0)
+    f.title(L["eng_title"], halign="left", x=x0 + 43.5)
     # reactor group
-    f.hole(-310, 90, D_BUTTON)          # reactor repair priority
-    f.text_above(-310, 90, D_BUTTON / 2.0, L["eng_reactor"], TEXT_H_HDR)
-    f.hole(-310, -40, D_KNOB)           # reactor output
-    f.text_above(-310, -40, D_KNOB / 2.0, L["eng_output"])
-    f.hole(-310, -125, D_ESTOP)         # SCRAM
-    f.text_above(-310, -125, D_ESTOP / 2.0, L["eng_scram"], TEXT_H_HDR)
+    rx = x0 + 33.5
+    f.hole(rx, 90, D_BUTTON)            # reactor repair priority
+    f.text_above(rx, 90, D_BUTTON / 2.0, L["eng_reactor"], TEXT_H_HDR)
+    f.hole(rx, -40, D_POT_HOLE)         # reactor output
+    f.knob_pot(rx, -40, COL_KNOB_GOLD)
+    f.text_above(rx, -40, POT_KNOB_D / 2.0, L["eng_output"])
+    f.hole(rx, -125, D_ESTOP)           # SCRAM
+    f.text_above(rx, -125, D_ESTOP / 2.0, L["eng_scram"], TEXT_H_HDR)
     # Row legends sit in the deliberate gap between reactor group and systems.
-    f.text(-255, 90, L["eng_row_repair"], halign="center", valign="middle")
-    f.text(-255, -40, L["eng_row_alloc"], halign="center", valign="middle")
+    f.text(x0 + 88.5, 90, L["eng_row_repair"], halign="center", valign="middle")
+    f.text(x0 + 88.5, -40, L["eng_row_alloc"], halign="center", valign="middle")
     # 7 systems: Weapons, Engines, FTL, Utility 1-4
-    for x, name in zip([-200 + i * 85.0 for i in range(7)], L["eng_systems"]):
+    for x, name in zip([x0 + 143.5 + i * 70.0 for i in range(7)], L["eng_systems"]):
         f.hole(x, 90, D_BUTTON)         # repair priority
         f.hole(x, -40, D_ENCODER)       # allocation encoder
         # One legend per column - it names the whole vertical stack.
         f.text_below(x, -40, D_ENCODER / 2.0, name)
-    f.slot(55, 138, 200, 20)            # total power available
-    f.text_below(55, 138, 10.0, L["eng_total"])
+    f.slot(x0 + 400, 138, 200, 20)      # total power available
+    f.text_below(x0 + 400, 138, 10.0, L["eng_total"])
     f.mounts()
+    return f
+
+
+def f_engineering_patch():
+    """Power Redirect patch panel - right unit of the split engineering panel
+    (X from 0 to +_ENG_UNIT_W). 14 banana jack holes and no other cutouts (no
+    mounts); etched legends only. Three rows, top to bottom: the system name
+    over each column, the red FROM sockets, the black TO sockets - same X in
+    all three, in the fixed order of LABELS["eng_systems"]. A legend column to
+    the right of the grid reads REDIRECT POWER / FROM / TO, level with those
+    three rows. The sockets stay clustered at the centre of X 0..SZ["screen"]
+    / 2, i.e. the old right-half position."""
+    f = Face("engineering_patch")
+    cx = SZ["screen"][0] / 4.0 - f.w / 2.0      # local x of world X = +171.75
+    xs = [cx + x for x in spread(len(LABELS["eng_systems"]), BANANA_PITCH)]
+    y_to    = -f.h / 2.0 + ROW_MARGIN_V
+    y_from  = y_to + ROW_PITCH_V
+    y_label = y_from + ROW_PITCH_V
+    for x, name in zip(xs, LABELS["eng_systems"]):
+        f.hole(x, y_from, BANANA_D)
+        f.banana_jack(x, y_from, COL_BANANA_RED)
+        f.hole(x, y_to, BANANA_D)
+        f.banana_jack(x, y_to, COL_BANANA_BLK)
+        f.text(x, y_label, name, TEXT_H_HDR, halign="center", valign="middle")
+    lx = xs[-1] + 75.0
+    f.text(lx, y_label, LABELS["eng_redirect"], TEXT_H_TITLE, halign="center", valign="middle")
+    f.text(lx, y_from, LABELS["eng_from"], TEXT_H_HDR, halign="center", valign="middle")
+    f.text(lx, y_to, LABELS["eng_to"], TEXT_H_HDR, halign="center", valign="middle")
     return f
 
 
@@ -1004,7 +1244,7 @@ ENG_Z = ENG_TOP_Z + ENG_UP_Z * SZ["engineering"][1] / 2.0
 ENG_FAR_Y = ENG_TOP_Y + ENG_UP_Y * SZ["engineering"][1]
 ENG_FAR_Z = ENG_TOP_Z + ENG_UP_Z * SZ["engineering"][1]
 ENG_HALF_W = _MAIN_GROUP_W / 2.0   # full engineering group span, for the fill triangles
-_eng_ext_x = (SZ["screen"][0] + SZ["engineering_ext"][0]) / 2.0
+_eng_unit_x = _ENG_UNIT_W / 2.0    # centre of each engineering unit
 
 # name, builder, (x, y, z), yaw, tilt
 LAYOUT = [
@@ -1028,9 +1268,8 @@ LAYOUT = [
     # Propulsion/FTL are no longer simple flat yaw/tilt panels - they're
     # built as shaped, angled pieces in the WALLS section below.
 
-    ("PanelEngineering",      f_engineering,     (0.0,         ENG_Y, ENG_Z), 0.0, ENG_TILT),
-    ("PanelEngineeringLeft",  f_engineering_ext, (-_eng_ext_x, ENG_Y, ENG_Z), 0.0, ENG_TILT),
-    ("PanelEngineeringRight", f_engineering_ext, ( _eng_ext_x, ENG_Y, ENG_Z), 0.0, ENG_TILT),
+    ("PanelEngineeringControls", f_engineering,       (-_eng_unit_x, ENG_Y, ENG_Z), 0.0, ENG_TILT),
+    ("PanelEngineeringPatch",    f_engineering_patch, ( _eng_unit_x, ENG_Y, ENG_Z), 0.0, ENG_TILT),
 ]
 
 
@@ -1271,10 +1510,11 @@ def _prop_front_controls(f):
     f.text_above(-60, 140, D_TOGGLE / 2.0, L["prop_arm"])
     f.hole(60, 140, D_KNOB)             # ignition
     f.text_above(60, 140, D_KNOB / 2.0, L["prop_ignition"])
-    f.hole(10, 40, D_KNOB)              # propellant mix
-    f.text_above(10, 40, D_KNOB / 2.0, L["prop_mix"])
-    f.text_left(10, 40, D_KNOB / 2.0, L["prop_mix_lean"])
-    f.text_right(10, 40, D_KNOB / 2.0, L["prop_mix_rich"])
+    f.hole(10, 40, D_POT_HOLE)          # propellant mix
+    f.knob_pot(10, 40, COL_KNOB_SILVER)
+    f.text_above(10, 40, POT_KNOB_D / 2.0, L["prop_mix"])
+    f.text_left(10, 40, POT_KNOB_D / 2.0, L["prop_mix_lean"])
+    f.text_right(10, 40, POT_KNOB_D / 2.0, L["prop_mix_rich"])
     f.slot(32, -60, 50, 14)             # engine temp bargraph
     f.text_above(32, -60, 7.0, L["prop_temp"])
 
@@ -1447,13 +1687,10 @@ def _eng_box(x_lo, x_hi):
     return end(x_lo, 1), end(x_hi, -1), rear, lid, floor
 
 
-_eng_centre_x = SZ["engineering"][0] / 2.0
 (WALLS["EngLeftSide"],   WALLS["EngLeftInner"],  WALLS["EngLeftRear"],
- WALLS["EngLeftLid"],    WALLS["EngLeftFloor"])  = _eng_box(-ENG_HALF_W, -_eng_centre_x)
-(WALLS["EngEndLeft"],    WALLS["EngEndRight"],   WALLS["EngRear"],
- WALLS["EngLid"],        WALLS["EngFloor"])      = _eng_box(-_eng_centre_x, _eng_centre_x)
+ WALLS["EngLeftLid"],    WALLS["EngLeftFloor"])  = _eng_box(-ENG_HALF_W, 0.0)
 (WALLS["EngRightInner"], WALLS["EngRightSide"],  WALLS["EngRightRear"],
- WALLS["EngRightLid"],   WALLS["EngRightFloor"]) = _eng_box(_eng_centre_x, ENG_HALF_W)
+ WALLS["EngRightLid"],   WALLS["EngRightFloor"]) = _eng_box(0.0, ENG_HALF_W)
 
 def _hp_corner(sign):
     """The hardpoint box's silhouette in plan: its outer-front corner, round its
@@ -1598,12 +1835,10 @@ WALLS.update(_prop_ftl_uprights(1, "Ftl"))
 # Manufacturing groups - each explodes as a unit.
 # (group_name, layout_members, walls_members)
 GROUPS = [
-    ("EngLeftFill",      ["PanelEngineeringLeft"],
+    ("EngineeringLeft",  ["PanelEngineeringControls"],
                          ["EngLeftFill", "EngLeftSide", "EngLeftInner",
                           "EngLeftLid", "EngLeftRear", "EngLeftFloor"]),
-    ("Engineering",      ["PanelEngineering"],
-                         ["EngEndLeft", "EngEndRight", "EngLid", "EngRear", "EngFloor"]),
-    ("EngRightFill",     ["PanelEngineeringRight"],
+    ("EngineeringRight", ["PanelEngineeringPatch"],
                          ["EngRightFill", "EngRightInner", "EngRightSide",
                           "EngRightLid", "EngRightRear", "EngRightFloor"]),
     ("Hardpoint1",       ["PanelHardpoint1"],        ["BoxHardpoint1", "TurretsHpFill1"]),
@@ -1722,11 +1957,13 @@ for a, b in [("PropulsionBack",  "MountHotasLeft"),
     App.Console.PrintMessage("  %-16s -> %-16s  %6.1f\n" % (a, b, _gap(a, b)))
 
 App.Console.PrintMessage("\nEngineering connector contact check (mm, want ~0):\n")
-for a, b in [("PanelEngineering", "PanelCameras"),
-             ("EngLeftFill",      "PanelEngineering"),
+for a, b in [("PanelEngineeringControls", "PanelCameras"),
+             ("PanelEngineeringPatch",    "PanelCameras"),
+             ("EngLeftInner",             "EngRightInner"),
+             ("EngLeftFill",      "PanelEngineeringControls"),
              ("EngLeftFill",      "PanelCameras"),
              ("EngLeftFill",      "PanelHardpoint1"),
-             ("EngRightFill",     "PanelEngineering"),
+             ("EngRightFill",     "PanelEngineeringPatch"),
              ("EngRightFill",     "PanelCameras"),
              ("EngRightFill",     "PanelHardpoint3")]:
     App.Console.PrintMessage("  %-16s -> %-16s  %6.1f\n" % (a, b, _gap(a, b)))
